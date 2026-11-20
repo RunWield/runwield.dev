@@ -45,7 +45,7 @@ Use `BrandTitle.astro` for visible headings containing RunWield, including dynam
 the detailed source inventory is `docs/user-facing-features.md` in the sibling RunWield repository. Update both when
 capabilities change, and keep future work and provider limitations explicit. See `docs/design/features.md`.
 
-Preview locally with `bun run dev` and open `/features`.
+Preview locally with `bun run dev` and open `/features/`.
 
 ## Publish a blog post
 
@@ -64,7 +64,7 @@ authorUrl: "https://github.com/gandazgul"
 Write the article here. Do not repeat the title or byline in the body.
 ```
 
-The filename sets the URL (`my-post.md` becomes `/blog/my-post`). The blog lists all Markdown posts with the newest `publishedDate` first. It sorts equal dates by filename. Use a quoted ISO date (`YYYY-MM-DD`) and keep it fixed after publication. Run `bun run build` and `bun run preview` to check the generated page and list before publication. The existing GitHub Pages workflow publishes `dist/` when changes reach `main`.
+The filename sets the URL (`my-post.md` becomes `/blog/my-post/`). The blog lists all Markdown posts with the newest `publishedDate` first. It sorts equal dates by filename. Use a quoted ISO date (`YYYY-MM-DD`) and keep it fixed after publication. Run `bun run build` and `bun run preview` to check the generated page and list before publication. The existing GitHub Pages workflow publishes `dist/` when changes reach `main`.
 
 ## Publish a Plan example
 

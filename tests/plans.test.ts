@@ -6,15 +6,15 @@ function assert(condition: unknown, message: string): asserts condition {
     if (!condition) throw new Error(message);
 }
 
-const route = "/plans/publish-blast-radius-deep-dive";
-const articleRoute = "/blog/blast-radius-triage-and-planning-gates";
+const route = "/plans/publish-blast-radius-deep-dive/";
+const articleRoute = "/blog/blast-radius-triage-and-planning-gates/";
 
 test("the article's first paragraph links to its public Plan example and back", () => {
-    const article = readFileSync(`dist${articleRoute}/index.html`, "utf8");
+    const article = readFileSync(`dist${articleRoute}index.html`, "utf8");
     const firstParagraph = article.match(/<div class="article-body">\s*<p>([\s\S]*?)<\/p>/)?.[1];
     assert(firstParagraph?.includes(`<a href="${route}">`), "The first paragraph must link to the Plan");
     assert(firstParagraph.includes("inaccuracies") && firstParagraph.includes("before publication"), "Explain what the Plan caught");
-    const plan = readFileSync(`dist${route}/index.html`, "utf8");
+    const plan = readFileSync(`dist${route}index.html`, "utf8");
     assert(plan.includes(`href="${articleRoute}"`), "The Plan must link back to the article");
     const sitemap = readFileSync("dist/sitemap-0.xml", "utf8");
     assert(sitemap.includes(`<loc>https://runwield.dev${route}</loc>`), "The public Plan needs a sitemap entry");
@@ -23,7 +23,7 @@ test("the article's first paragraph links to its public Plan example and back", 
 });
 
 test("the Plan renders the original accuracy findings with front matter collapsed by default", () => {
-    const page = readFileSync(`dist${route}/index.html`, "utf8");
+    const page = readFileSync(`dist${route}index.html`, "utf8");
     assert((page.match(/<h1\b/g) ?? []).length === 1, "The Plan needs one title heading");
     assert(page.includes('<link rel="canonical" href="https://runwield.dev' + route + '">'), "The Plan needs a canonical URL");
     const details = page.match(/<details\b([^>]*)>([\s\S]*?)<\/details>/);

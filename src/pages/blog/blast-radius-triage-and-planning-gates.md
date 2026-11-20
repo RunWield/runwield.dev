@@ -10,7 +10,7 @@ authorUrl: "https://github.com/gandazgul"
 How do you give AI agents speed on routine refactoring without letting them recklessly alter core infrastructure? In
 this architectural deep dive, we document how RunWield assesses request blast radius, when it triggers a mandatory human
 planning gate, how inline redlines refine the plan, and how the system validates final execution. Even this article
-benefited from a simple Plan: [read the actual publication Plan](/plans/publish-blast-radius-deep-dive) that caught
+benefited from a simple Plan: [read the actual publication Plan](/plans/publish-blast-radius-deep-dive/) that caught
 inaccuracies in the original draft and recorded the corrections before publication.
 
 The core tension in autonomous software engineering is simple: speed versus safety. If you treat every prompt equally,

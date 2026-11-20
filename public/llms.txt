@@ -10,11 +10,11 @@ RunWield v0.14.0 and later are open source under the MIT license. The CLI, TUI, 
 
 ## Product
 
-- [RunWield is open source](https://runwield.dev/blog/runwield-is-open-source): v0.14.0, MIT licensing, repository move, and skills migration.
+- [RunWield is open source](https://runwield.dev/blog/runwield-is-open-source/): v0.14.0, MIT licensing, repository move, and skills migration.
 
-- [Features](https://runwield.dev/features): Project learning, planning, execution and review, Workspace, models, and customization.
+- [Features](https://runwield.dev/features/): Project learning, planning, execution and review, Workspace, models, and customization.
 
-- [Wield Notes](https://runwield.dev/blog): Engineering judgment in the age of AI.
+- [Wield Notes](https://runwield.dev/blog/): Engineering judgment in the age of AI.
 
 - [RunWield README](https://raw.githubusercontent.com/RunWield/runwield/main/README.md): Product overview, installation, workflow, architecture, current status, and license summary.
 - [Quickstart](https://docs.runwield.dev/quickstart/): Install RunWield, connect a model provider, initialize a project, and run the first task.
@@ -30,7 +30,7 @@ RunWield v0.14.0 and later are open source under the MIT license. The CLI, TUI, 
 
 ## Try RunWield
 
-- [Downloads](https://runwield.dev/downloads): Core quick installer, Homebrew, latest release, and wld plugins for Codex and Claude Code.
+- [Downloads](https://runwield.dev/downloads/): Core quick installer, Homebrew, latest release, and wld plugins for Codex and Claude Code.
 
 - [RunWield issues](https://github.com/RunWield/runwield/issues): Ask a question, report a problem, or request guided early access.
 - [Email beta@runwield.dev](mailto:beta@runwield.dev): Contact the RunWield beta directly.

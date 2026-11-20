@@ -39,7 +39,7 @@ const approvedParagraphs: string[] = [
 ];
 const title = "The Overconfident Intern: Why Your AI Assistant Is Burning Out Your Seniors";
 const description = "AI-generated code can shift work onto senior engineers. Collaborative planning and visible validation evidence offer a better way to review changes.";
-const route = "/blog/the-overconfident-intern";
+const route = "/blog/the-overconfident-intern/";
 
 test("article renders the approved copy in order without unsupported claims", () => {
     const rendered = [...article.matchAll(/<div class="article-body">([\s\S]*?)<\/div>/g)][0]?.[1];
@@ -53,10 +53,10 @@ test("article renders the approved copy in order without unsupported claims", ()
 });
 
 test("blast radius deep dive publishes the approved article and Plan Review figure", () => {
-    const route = "/blog/blast-radius-triage-and-planning-gates";
+    const route = "/blog/blast-radius-triage-and-planning-gates/";
     const title = "Architectural Deep Dive: Blast Radius Triage, Human Planning Gates, and Automated Verification";
     const description = "How RunWield routes AI coding work by blast radius, gates risky changes behind Plan Review, and validates the result before human review.";
-    const page = readFileSync(`dist${route}/index.html`, "utf8");
+    const page = readFileSync(`dist${route}index.html`, "utf8");
     const body = page.match(/<div class="article-body">([\s\S]*?)<\/div>/)?.[1];
     assert(body, "Deep dive body is missing");
     assert(page.includes(`<title>${title} | RunWield</title>`), "Deep dive page title is missing");
@@ -97,7 +97,7 @@ test("index links to the article and shows its date and description", () => {
     assert(index.includes(`<a href="${route}">${title}</a>`), "Index must link to published article");
     assert(index.includes(description), "Index description is missing");
     assert(index.includes('<time datetime="2026-09-27">'), "Index date is missing");
-    assert(article.includes('href="/blog"><img src="/mascot/reviewer.svg" width="26" height="36" alt="" aria-hidden="true">Back to Wield Notes</a>'), "Back to Wield Notes with Reviewer is missing");
+    assert(article.includes('href="/blog/"><img src="/mascot/reviewer.svg" width="26" height="36" alt="" aria-hidden="true">Back to Wield Notes</a>'), "Back to Wield Notes with Reviewer is missing");
     assert(index.includes('<h1>Wield Notes</h1>'), "Blog name is missing");
     assert(index.includes('src="/mascot/reviewer.svg" width="52" height="72" alt="" aria-hidden="true"'), "Blog heading Reviewer is missing");
     const reviewer = readFileSync("dist/mascot/reviewer.svg", "utf8");
@@ -113,7 +113,7 @@ test("index links to the article and shows its date and description", () => {
 
 test("blog metadata and assets resolve from both public URLs", () => {
     for (const [page, path, pageTitle, pageDescription, type] of [
-        [index, "/blog", "Wield Notes", "Engineering judgment in the age of AI.", "website"],
+        [index, "/blog/", "Wield Notes", "Engineering judgment in the age of AI.", "website"],
         [article, route, title, description, "article"],
     ]) {
         assert(page.includes(`<title>${pageTitle} | RunWield</title>`), `Title missing at ${path}`);
@@ -137,10 +137,10 @@ test("blog metadata and assets resolve from both public URLs", () => {
 
 test("shared navigation retains home and external destinations", () => {
     for (const page of [home, index, article]) {
-        for (const href of ["/", "/blog", "https://docs.runwield.dev", "https://github.com/RunWield/runwield/releases/latest", "/#beta"]) {
+        for (const href of ["/", "/blog/", "https://docs.runwield.dev", "https://github.com/RunWield/runwield/releases/latest", "/#beta"]) {
             assert(page.includes(`href="${href}"`), `Navigation lacks ${href}`);
         }
     }
-    assert(index.includes('href="/blog" aria-current="page"'), "Blog index lacks current-page state");
-    assert(!article.includes('href="/blog" aria-current="page"'), "Article must not call index current page");
+    assert(index.includes('href="/blog/" aria-current="page"'), "Blog index lacks current-page state");
+    assert(!article.includes('href="/blog/" aria-current="page"'), "Article must not call index current page");
 });

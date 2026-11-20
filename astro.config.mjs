@@ -4,7 +4,7 @@ import sitemap from "@astrojs/sitemap";
 export default defineConfig({
   site: "https://runwield.dev",
   output: "static",
-  trailingSlash: "never",
+  trailingSlash: "always",
   build: {
     inlineStylesheets: "always",
   },
