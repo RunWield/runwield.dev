@@ -17,3 +17,11 @@ test("the comparison distinguishes standalone prompt control from Connect", () =
     expect(homepage).toContain("Connect gives Claude role instructions without replacing Claude Code’s system prompt.");
     expect(homepage).toContain("not the impact of the prompt alone or a comparison with Claude Code.");
 });
+
+test("signup remains on the homepage but not in the primary navigation", () => {
+    const header = homepage.split("<header", 2)[1]?.split("</header>")[0];
+    expect(header).toBeDefined();
+    expect(header).not.toContain('href="/#beta"');
+    expect(homepage).toContain("data-beta-form");
+    expect(homepage).toContain("Try it with me");
+});
