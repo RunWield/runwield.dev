@@ -15,7 +15,8 @@ test("the homepage offers Claude Connect and standalone install paths in the her
 
 test("the comparison distinguishes standalone prompt control from Connect", () => {
     expect(homepage).toContain("Connect gives Claude role instructions without replacing Claude Code’s system prompt.");
-    expect(homepage).toContain("not the impact of the prompt alone or a comparison with Claude Code.");
+    expect(homepage).toContain("replace a role’s default prompt body");
+    expect(homepage).not.toContain("2026-10-discovery-pairs.md");
 });
 
 test("signup remains on the homepage but not in the primary navigation", () => {
