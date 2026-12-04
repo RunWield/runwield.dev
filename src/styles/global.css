@@ -176,6 +176,10 @@ figure { margin: 0; }
 .hero-flow i { color: var(--rw-logo); font-style: normal; }
 .hero-support { grid-column: 1 / -1; display: grid; width: min(100%, 960px); min-width: 0; gap: 14px; animation: hero-enter 620ms 340ms var(--spring-snappy) both; }
 .hero-support > p:not(.install-status) { max-width: 70ch; margin: 0; color: var(--rw-text-muted); font-size: clamp(.98rem, 1.3vw, 1.18rem); }
+.install-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; max-width: 700px; }
+.install-choices p, .standalone-label { margin: 8px 0 0; color: var(--rw-text-muted); }
+#what-runwield-adds a { color: var(--rw-logo); text-decoration: underline; }
+@media (max-width: 580px) { .install-choices { grid-template-columns: 1fr; } }
 .primary-action {
   display: inline-flex;
   min-height: 48px;
